@@ -185,7 +185,7 @@ a {
 .photo-scroll {
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pinch-zoom;
+  touch-action: pan-x pan-y pinch-zoom;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
