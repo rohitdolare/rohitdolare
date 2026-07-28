@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
@@ -28,18 +27,8 @@ export function ProfessionalHero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...spring, delay: 0.02 }}
-          className="mb-6 flex flex-wrap items-center gap-4"
+          className="mb-6"
         >
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-accent/35 shadow-[0_0_0_4px_rgba(126,224,255,0.08)] sm:h-20 sm:w-20">
-            <Image
-              src={profile.photo}
-              alt={profile.name}
-              fill
-              sizes="80px"
-              priority
-              className="object-cover object-[center_18%]"
-            />
-          </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-bg/40 px-3 py-1.5 backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40" />

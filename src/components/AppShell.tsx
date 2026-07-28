@@ -1,14 +1,19 @@
 "use client";
 
+import { SoundToggle } from "@/components/audio/SoundToggle";
 import { ContactFab } from "@/components/ContactFab";
 import { GlassNav } from "@/components/glass/GlassNav";
 import { SiteFooter } from "@/components/glass/SiteFooter";
+import { CustomCursor } from "@/components/motion/CustomCursor";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { WelcomeIntro } from "@/components/motion/WelcomeIntro";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <SmoothScroll>
+      <CustomCursor />
+      <WelcomeIntro />
       <div className="atmosphere" aria-hidden />
       <GlassNav />
       <PageTransition>
@@ -17,6 +22,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <SiteFooter />
         </div>
       </PageTransition>
+      <SoundToggle />
       <ContactFab />
     </SmoothScroll>
   );

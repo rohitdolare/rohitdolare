@@ -49,6 +49,9 @@ export function SiteFooter() {
               Email
             </a>
           </div>
+          <p className="max-w-xs text-[10px] leading-relaxed text-fg-muted/70 sm:text-right">
+            Music: Aura (Long Version) · chosic.com
+          </p>
         </div>
       </div>
     </footer>
