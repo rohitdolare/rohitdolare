@@ -1,5 +1,6 @@
 import { getChessPulse } from "@/lib/chess";
 import { ProfessionalHero } from "@/components/sections/ProfessionalHero";
+import { SnapshotSection } from "@/components/sections/SnapshotSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
@@ -16,6 +17,7 @@ export default async function HomePage() {
     <main className="relative overflow-x-hidden">
       <ProfessionalHero />
       <SkillMarquee />
+      <SnapshotSection chess={chess} />
       <AboutSection />
       <SectionDivider />
       <ExperienceSection />

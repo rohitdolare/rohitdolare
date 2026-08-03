@@ -1,11 +1,14 @@
 "use client";
 
+import { GridMesh } from "@/components/graphics/GridMesh";
 import { Reveal } from "@/components/motion/Reveal";
 import { experience, experienceIntro } from "@/content/experience";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="section-shell scroll-mt-24">
+    <section id="experience" className="relative scroll-mt-24 overflow-hidden">
+      <GridMesh variant="blueprint" />
+      <div className="section-shell relative z-10">
       <Reveal>
         <p className="section-label">{experienceIntro.headline}</p>
         <h2 className="display mt-3 max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
@@ -16,7 +19,7 @@ export function ExperienceSection() {
 
       <div className="relative mt-10 sm:mt-14">
         <div
-          className="absolute top-2 bottom-2 left-[0.55rem] w-px bg-gradient-to-b from-accent/50 via-line to-transparent md:left-[0.7rem]"
+          className="timeline-beam absolute top-2 bottom-2 left-[0.55rem] w-px md:left-[0.7rem]"
           aria-hidden
         />
 
@@ -86,6 +89,7 @@ export function ExperienceSection() {
             );
           })}
         </ol>
+      </div>
       </div>
     </section>
   );

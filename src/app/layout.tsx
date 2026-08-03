@@ -3,6 +3,7 @@ import { Syne, Instrument_Sans } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { metadataBase } from "@/content/site";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const syne = Syne({
@@ -24,9 +25,9 @@ export const metadata: Metadata = metadataBase;
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#05070b" },
-    { media: "(prefers-color-scheme: light)", color: "#05070b" },
+    { media: "(prefers-color-scheme: light)", color: "#e8eef6" },
   ],
-  colorScheme: "dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -38,7 +39,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${instrument.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${syne.variable} ${instrument.variable} h-full`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col antialiased">
         <JsonLd />
         <AppShell>{children}</AppShell>

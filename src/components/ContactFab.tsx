@@ -19,7 +19,7 @@ const actions = [
     label: "Call",
     href: `tel:${profile.phoneE164}`,
     icon: Phone,
-    className: "bg-accent text-bg hover:brightness-110",
+    className: "bg-accent text-on-accent hover:brightness-110",
   },
   {
     id: "email",
@@ -126,7 +126,7 @@ export function ContactFab() {
           animate={{ rotate: open ? 45 : 0 }}
           transition={{ type: "spring", stiffness: 380, damping: 22 }}
           className={cn(
-            "relative flex h-14 w-14 items-center justify-center rounded-full border border-accent/30 bg-accent text-bg shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition hover:brightness-110",
+            "relative flex h-14 w-14 items-center justify-center rounded-full border border-accent/30 bg-accent text-on-accent shadow-[var(--shadow-panel)] transition hover:brightness-110",
             open && "bg-bg-elevated text-fg border-glass-border",
           )}
         >

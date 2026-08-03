@@ -33,7 +33,7 @@ export const projects: Project[] = [
     stack: ["React Native", "TypeScript", "Firestore"],
     status: "shipped",
     href: "https://github.com/rohitdolare/stockmate-app",
-    featured: true,
+    featured: false,
     year: "2024",
     highlights: [
       "Firebase/Firestore rules and indexes for data safety.",
