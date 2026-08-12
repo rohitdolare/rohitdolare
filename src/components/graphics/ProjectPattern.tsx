@@ -19,11 +19,11 @@ export function ProjectPattern({ id }: { id: string }) {
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7ee0ff" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#c4a574" stopOpacity="0.2" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="var(--accent-warm)" stopOpacity="0.2" />
         </linearGradient>
       </defs>
-      <rect width="320" height="120" fill="#0a0f18" />
+      <rect width="320" height="120" fill="var(--bg-elevated)" />
       <g
         transform={`rotate(${rot * 0.08} 160 60)`}
         stroke={`url(#${gradId})`}
@@ -56,7 +56,7 @@ export function ProjectPattern({ id }: { id: string }) {
           cx={40 + i * 60 + (hash % 17)}
           cy={30 + ((hash + i * 37) % 60)}
           r="2"
-          fill="#7ee0ff"
+          fill="var(--accent)"
           fillOpacity="0.55"
         />
       ))}

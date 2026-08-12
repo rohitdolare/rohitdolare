@@ -41,7 +41,7 @@ export function ExperienceSection() {
 
                   <div className="text-sm text-fg-muted md:pt-0.5">
                     <p className="font-medium text-fg">
-                      {job.start} – {job.end}
+                      {job.start} - {job.end}
                     </p>
                     <p className="mt-1">{job.type}</p>
                     <p className="mt-1 text-xs leading-snug">{job.location}</p>
@@ -51,7 +51,12 @@ export function ExperienceSection() {
                     <h3 className="display text-lg font-semibold text-fg sm:text-xl md:text-2xl">
                       {job.title}
                     </h3>
-                    <p className="mt-1 text-sm text-accent sm:text-base">{job.company}</p>
+                    <p className="mt-1 text-sm text-accent sm:text-base">
+                      {job.company}
+                      {job.companyTagline && (
+                        <span className="text-fg-muted"> · {job.companyTagline}</span>
+                      )}
+                    </p>
 
                     <ul className="mt-4 space-y-2 sm:mt-5">
                       {job.highlights.map((item) => (

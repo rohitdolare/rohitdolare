@@ -2,14 +2,14 @@ import type { Photo } from "@/lib/types";
 
 export const photoIntro = {
   headline: "Photography",
-  body: "Landscape, street, and macro from @_r_vision — selected frames from the full Instagram gallery.",
+  body: "Landscape, street, and macro from @_r_vision. Selected frames from the full Instagram gallery.",
 };
 
 /** Real frames from Instagram @_r_vision, stored locally in /public/photos. */
 export const photos: Photo[] = [
   {
     src: "/photos/01-DQhh0JmiKPZ.jpg",
-    alt: "Foggy railway track curving into a forest — The Last Station",
+    alt: "Foggy railway track curving into a forest",
     caption: "The Last Station",
     location: "Fog & rails",
   },

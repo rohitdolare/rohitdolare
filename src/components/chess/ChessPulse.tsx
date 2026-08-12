@@ -37,7 +37,7 @@ function CountUp({ value }: { value?: number }) {
     if (inView && typeof value === "number") motionValue.set(value);
   }, [inView, value, motionValue]);
 
-  if (typeof value !== "number") return <span>—</span>;
+  if (typeof value !== "number") return <span>-</span>;
 
   return <motion.span ref={ref}>{display}</motion.span>;
 }
@@ -96,7 +96,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
           <p className="flex items-center gap-1.5 truncate font-medium text-fg">
             <ControlIcon controlKey={primaryKey} className="h-4 w-4" />
             {data.primary?.label ?? "Rating"}{" "}
-            <span className="text-accent">{data.primary?.last ?? "—"}</span>
+            <span className="text-accent">{data.primary?.last ?? "-"}</span>
           </p>
           <p className="truncate text-xs text-fg-muted">{data.username}</p>
         </div>
@@ -162,7 +162,7 @@ export function ChessPulse({ data, compact, className }: ChessPulseProps) {
                 <CountUp value={control.last} />
               </p>
               <p className="mt-1 text-xs text-fg-muted">
-                Best {control.best ?? "—"}
+                Best {control.best ?? "-"}
               </p>
               {(control.win != null || control.loss != null) && (
                 <p className="mt-2 text-[11px] text-fg-muted sm:mt-3 sm:text-xs">

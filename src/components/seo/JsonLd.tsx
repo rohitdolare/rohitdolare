@@ -25,11 +25,11 @@ export function JsonLd() {
     knowsAbout: profile.skills,
     worksFor: experience.slice(0, 1).map((job) => ({
       "@type": "Organization",
-      name: job.company.split("—")[0].trim(),
+      name: job.company,
     })),
     alumniOf: experience.slice(1).map((job) => ({
       "@type": "Organization",
-      name: job.company.split("—")[0].trim(),
+      name: job.company,
     })),
   };
 

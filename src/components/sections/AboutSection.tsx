@@ -10,8 +10,7 @@ export function AboutSection() {
       <WarmGlow />
       <div className="section-shell relative z-10">
         <Reveal>
-          <p className="section-label">About</p>
-          <h2 className="display mt-3 max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
+          <h2 className="display max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
             Product-minded engineer shipping web and mobile.
           </h2>
         </Reveal>
@@ -23,10 +22,10 @@ export function AboutSection() {
                 className="pointer-events-none absolute -inset-2 rounded-[1.15rem] bg-accent/15 blur-md"
                 aria-hidden
               />
-              <div className="relative h-full w-full overflow-hidden rounded-2xl border border-accent/30 shadow-[0_0_0_1px_rgba(196,165,116,0.15)]">
+              <div className="relative h-full w-full overflow-hidden rounded-2xl border border-accent/30 shadow-[0_0_0_1px_rgb(var(--accent-warm-rgb)/0.15)]">
                 <Image
                   src={profile.photo}
-                  alt={`${profile.name} — profile photo`}
+                  alt={`${profile.name} profile photo`}
                   fill
                   sizes="112px"
                   className="object-cover object-[center_18%]"

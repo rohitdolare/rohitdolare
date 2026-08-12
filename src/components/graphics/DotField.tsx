@@ -48,7 +48,7 @@ export function DotField({ className }: { className?: string }) {
             cx={d.x}
             cy={d.y}
             r={d.r * 0.35}
-            fill="#7ee0ff"
+            fill="var(--accent)"
             className={reduce ? undefined : "dot-field-pulse"}
             style={
               reduce
@@ -69,7 +69,7 @@ export function DotField({ className }: { className?: string }) {
               y1={d.y}
               x2={n.x}
               y2={n.y}
-              stroke="#7ee0ff"
+              stroke="var(--accent)"
               strokeOpacity="0.12"
               strokeWidth="0.15"
             />

@@ -20,12 +20,13 @@ export const experience: Experience[] = [
       "Recognized with the SpotOn Award for Gate Management functionality.",
     ],
     featuredMoment:
-      "SpotOn Award for excellent contribution to Gate Management — collaborative spirit, dedication, and expert thinking.",
+      "SpotOn Award for excellent contribution to Gate Management: collaborative spirit, dedication, and expert thinking.",
   },
   {
     id: "equip9",
     title: "Associate Consultant I",
-    company: "EQUIP9™ — Future Digital Marketplace",
+    company: "EQUIP9™",
+    companyTagline: "Future Digital Marketplace",
     type: "Full-time",
     start: "Nov 2023",
     end: "Jun 2025",
@@ -37,7 +38,7 @@ export const experience: Experience[] = [
       "Selected through campus engagement at DYP College as part of EQUIP9’s tech hiring drive.",
     ],
     featuredMoment:
-      "Promising Performer Award — efforts that helped EQUIP9 move faster, signed by Founder Gaurav Bhushan.",
+      "Promising Performer Award: efforts that helped EQUIP9 move faster, signed by Founder Gaurav Bhushan.",
   },
   {
     id: "aerobotix",
@@ -54,6 +55,6 @@ export const experience: Experience[] = [
       "Mentored by Ajinkya Dixit and Shailesh Dinde on web development fundamentals.",
     ],
     featuredMoment:
-      "First live project site shipped to production domain aerobotix.in — desktop and mobile ready.",
+      "First live project site shipped to production domain aerobotix.in: desktop and mobile ready.",
   },
 ];

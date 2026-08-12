@@ -23,12 +23,12 @@ export function NodeMesh({ className, variant = "about" }: NodeMeshProps) {
         <linearGradient id={`mesh-${variant}`} x1="0" y1="0" x2="1" y2="1">
           <stop
             offset="0%"
-            stopColor={warm ? "#c4a574" : "#7ee0ff"}
+            stopColor={warm ? "var(--accent-warm)" : "var(--accent)"}
             stopOpacity="0.45"
           />
           <stop
             offset="100%"
-            stopColor={warm ? "#7ee0ff" : "#c4a574"}
+            stopColor={warm ? "var(--accent)" : "var(--accent-warm)"}
             stopOpacity="0.15"
           />
         </linearGradient>
@@ -54,7 +54,7 @@ export function NodeMesh({ className, variant = "about" }: NodeMeshProps) {
           cx={x}
           cy={y}
           r={i % 3 === 0 ? 3.5 : 2.2}
-          fill={warm ? "#c4a574" : "#7ee0ff"}
+          fill={warm ? "var(--accent-warm)" : "var(--accent)"}
           fillOpacity={0.55}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -76,7 +76,7 @@ export function NodeMesh({ className, variant = "about" }: NodeMeshProps) {
         width="10"
         height="10"
         rx="1"
-        stroke={warm ? "#c4a574" : "#7ee0ff"}
+        stroke={warm ? "var(--accent-warm)" : "var(--accent)"}
         strokeOpacity="0.5"
         transform="rotate(45 180 160)"
         animate={{ opacity: [0.35, 0.85, 0.35] }}

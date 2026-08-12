@@ -18,7 +18,7 @@ export function ContactSection() {
         aria-hidden
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 100%, rgba(126,224,255,0.1), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 20%, rgba(196,165,116,0.07), transparent 50%)",
+            "radial-gradient(ellipse 80% 60% at 50% 100%, rgb(var(--accent-rgb) / 0.1), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 20%, rgb(var(--accent-warm-rgb) / 0.07), transparent 50%)",
         }}
       />
       <NodeMesh

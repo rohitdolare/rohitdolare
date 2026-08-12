@@ -35,8 +35,7 @@ export function SnapshotSection({ chess }: { chess: ChessPulseData }) {
       <DotField />
       <div className="section-shell relative z-10">
       <Reveal>
-        <p className="section-label">At a glance</p>
-        <h2 className="display mt-3 max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
+        <h2 className="display max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
           A quick read on how I work.
         </h2>
       </Reveal>
@@ -90,7 +89,7 @@ export function SnapshotSection({ chess }: { chess: ChessPulseData }) {
               Chess
             </p>
             <p className="display mt-3 text-3xl font-semibold tabular-nums text-fg">
-              {typeof rating === "number" ? rating : "—"}
+              {typeof rating === "number" ? rating : "-"}
             </p>
             <p className="mt-1 text-sm text-fg-muted">
               {chess.primary?.label ?? "Rating"} ·{" "}

@@ -30,8 +30,8 @@ function readPalette(): Palette {
 }
 
 /**
- * Jarvis-style HUD wireframe atmosphere — perspective grid,
- * constellation nodes, scan sweep. Follows CSS theme tokens.
+ * Ambient constellation field for the hero: drifting connected nodes,
+ * a soft accent orb, and an edge vignette. Follows CSS theme tokens.
  */
 export function HudField({ className, variant = "solid" }: HudFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -103,68 +103,6 @@ export function HudField({ className, variant = "solid" }: HudFieldProps) {
       if (reduced) draw(performance.now());
     };
 
-    const drawGrid = (parallaxX: number, parallaxY: number) => {
-      const { accent } = palette;
-      const alphaScale = getAlphaScale();
-      const horizon = h * 0.42 + parallaxY * 18;
-      const vanishX = w * 0.58 + parallaxX * 40;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, horizon, w, h - horizon);
-      ctx.clip();
-
-      const rows = overlay ? 10 : 16;
-      for (let i = 0; i <= rows; i++) {
-        const t = i / rows;
-        const y = horizon + Math.pow(t, 1.65) * (h - horizon);
-        const alpha = Math.min(0.28, (0.04 + t * 0.1) * alphaScale);
-        ctx.strokeStyle = `rgba(${accent}, ${alpha})`;
-        ctx.lineWidth = overlay ? 1 : 1.25;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      const cols = overlay ? 14 : 20;
-      for (let i = 0; i <= cols; i++) {
-        const t = i / cols;
-        const xBottom = t * w;
-        const alpha = Math.min(0.22, (0.03 + Math.abs(t - 0.5) * 0.08) * alphaScale);
-        ctx.strokeStyle = `rgba(${accent}, ${alpha})`;
-        ctx.lineWidth = overlay ? 1 : 1.25;
-        ctx.beginPath();
-        ctx.moveTo(vanishX, horizon);
-        ctx.lineTo(xBottom, h);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.strokeStyle = `rgba(${accent}, ${Math.min(0.35, 0.18 * alphaScale)})`;
-      ctx.lineWidth = overlay ? 1 : 1.5;
-      ctx.beginPath();
-      ctx.moveTo(0, horizon);
-      ctx.lineTo(w, horizon);
-      ctx.stroke();
-
-      const step = w < 640 ? 44 : 40;
-      ctx.strokeStyle = `rgba(${accent}, ${Math.min(0.1, 0.035 * alphaScale)})`;
-      ctx.lineWidth = 1;
-      for (let x = ((parallaxX * 24) % step) - step; x < w + step; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, horizon);
-        ctx.stroke();
-      }
-      for (let y = ((parallaxY * 16) % step) - step; y < horizon; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-    };
-
     const drawNodes = (t: number, parallaxX: number, parallaxY: number) => {
       const { accent } = palette;
       const alphaScale = getAlphaScale();
@@ -203,27 +141,6 @@ export function HudField({ className, variant = "solid" }: HudFieldProps) {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
-    };
-
-    const drawScan = (t: number) => {
-      if (reduced) return;
-      const { accent } = palette;
-      const alphaScale = getAlphaScale();
-      const y = ((t * 38) % (h + 80)) - 40;
-      const peak = Math.min(0.12, 0.06 * alphaScale);
-      const grad = ctx.createLinearGradient(0, y - 40, 0, y + 40);
-      grad.addColorStop(0, `rgba(${accent}, 0)`);
-      grad.addColorStop(0.5, `rgba(${accent}, ${peak})`);
-      grad.addColorStop(1, `rgba(${accent}, 0)`);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, y - 40, w, 80);
-
-      ctx.strokeStyle = `rgba(${accent}, ${0.12 * alphaScale})`;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
     };
 
     const drawAccentOrb = (parallaxX: number, parallaxY: number) => {
@@ -275,9 +192,7 @@ export function HudField({ className, variant = "solid" }: HudFieldProps) {
       }
 
       drawAccentOrb(parallaxX, parallaxY);
-      drawGrid(parallaxX, parallaxY);
       drawNodes(t, parallaxX, parallaxY);
-      drawScan(t);
       drawVignette();
 
       if (!reduced) frame = requestAnimationFrame(draw);

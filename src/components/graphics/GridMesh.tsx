@@ -19,12 +19,12 @@ export function GridMesh({ className, variant = "blueprint" }: GridMeshProps) {
             <pattern id="circuit-grid" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
               <path
                 d="M0 24 H48 M24 0 V48"
-                stroke="#7ee0ff"
+                stroke="var(--accent)"
                 strokeWidth="0.6"
                 strokeOpacity="0.55"
                 fill="none"
               />
-              <circle cx="24" cy="24" r="1.4" fill="#7ee0ff" fillOpacity="0.45" />
+              <circle cx="24" cy="24" r="1.4" fill="var(--accent)" fillOpacity="0.45" />
             </pattern>
             <linearGradient id="circuit-fade" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="white" stopOpacity="0" />
@@ -50,8 +50,8 @@ export function GridMesh({ className, variant = "blueprint" }: GridMeshProps) {
         className="absolute inset-0 opacity-[0.11]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(126,224,255,0.35) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(126,224,255,0.35) 1px, transparent 1px)
+            linear-gradient(rgb(var(--accent-rgb) / 0.35) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--accent-rgb) / 0.35) 1px, transparent 1px)
           `,
           backgroundSize: "40px 40px",
           maskImage:

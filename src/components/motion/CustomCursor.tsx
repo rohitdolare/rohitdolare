@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { THEME_EVENT } from "@/lib/theme";
 
 type TrailPoint = { x: number; y: number; life: number };
 
@@ -17,6 +18,7 @@ export function CustomCursor() {
   const trail = useRef<TrailPoint[]>([]);
   const angle = useRef(0);
   const hoverRef = useRef(false);
+  const accentRgbRef = useRef("126, 224, 255");
 
   const [enabled, setEnabled] = useState(false);
   const [hover, setHover] = useState(false);
@@ -47,6 +49,15 @@ export function CustomCursor() {
 
     let frame = 0;
     let lastTrail = 0;
+
+    const syncAccent = () => {
+      const value = getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent-rgb")
+        .trim();
+      if (value) accentRgbRef.current = value;
+    };
+    syncAccent();
+    window.addEventListener(THEME_EVENT, syncAccent);
 
     const interactiveLabel = (el: Element | null) => {
       if (!el) return "";
@@ -113,7 +124,7 @@ export function CustomCursor() {
         if (t < 0.04) continue;
         const r = 1.2 + (1 - t) * 4;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(126, 224, 255, ${t * 0.45})`;
+        ctx.fillStyle = `rgba(${accentRgbRef.current}, ${t * 0.45})`;
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();
       }
@@ -152,6 +163,7 @@ export function CustomCursor() {
     return () => {
       document.documentElement.classList.remove("has-custom-cursor");
       cancelAnimationFrame(frame);
+      window.removeEventListener(THEME_EVENT, syncAccent);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);

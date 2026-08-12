@@ -28,7 +28,7 @@ function FeaturedProject({ project }: { project: Project }) {
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-transparent md:bg-gradient-to-r md:from-transparent md:via-bg/10 md:to-bg/80" />
         <div className="absolute inset-0 scale-100 transition duration-700 group-hover:scale-[1.04]" aria-hidden>
           <div className="absolute -inset-8 opacity-0 blur-2xl transition duration-500 group-hover:opacity-40">
-            <div className="h-full w-full bg-[radial-gradient(circle_at_30%_40%,rgba(126,224,255,0.35),transparent_55%)]" />
+            <div className="h-full w-full bg-[radial-gradient(circle_at_30%_40%,rgb(var(--accent-rgb)/0.35),transparent_55%)]" />
           </div>
         </div>
         <p className="absolute top-4 left-4 rounded-full border border-accent/30 bg-bg/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent backdrop-blur-sm">
@@ -89,7 +89,7 @@ function ProjectCard({ project }: { project: Project }) {
       )}
     >
       <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_var(--mx,50%)_0%,rgba(126,224,255,0.08),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_var(--mx,50%)_0%,rgb(var(--accent-rgb)/0.08),transparent_55%)]" />
       </div>
 
       <div className="relative h-28 overflow-hidden border-b border-line sm:h-32">
@@ -152,8 +152,7 @@ export function ProjectsSection() {
     <section id="projects" className="relative scroll-mt-24 overflow-hidden">
       <div className="section-shell relative z-10">
       <Reveal>
-        <p className="section-label">{codingIntro.headline}</p>
-        <h2 className="display mt-3 max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
+        <h2 className="display max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
           Selected builds.
         </h2>
         <p className="mt-4 max-w-xl text-sm text-fg-muted sm:text-base">

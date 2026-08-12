@@ -37,39 +37,41 @@ html.dark {
   --cta-glow: 0 16px 40px rgba(126, 224, 255, 0.18);
 }
 
-/* Cool slate light — deeper wash so white surfaces lift; solid teal CTAs */
+/* Neutral paper light — off-white/off-black base so text pairs cleanly
+   with the bg instead of sharing its blue hue; teal + warm gold hold
+   the same accent roles as dark mode for hierarchy parity. */
 html.light {
-  --bg: #e8eef6;
-  --bg-rgb: 232, 238, 246;
+  --bg: #f2f4f7;
+  --bg-rgb: 242, 244, 247;
   --bg-elevated: #ffffff;
-  --bg-mid: #dce5f0;
-  --fg: #0f172a;
-  --fg-muted: #5b6b7f;
+  --bg-mid: #e7e9ed;
+  --fg: #17181c;
+  --fg-muted: #5c6068;
   --accent: #0e7490;
   --accent-rgb: 14, 116, 144;
   --on-accent: #ffffff;
   --accent-dim: rgba(14, 116, 144, 0.1);
-  --accent-warm: #a8895c;
-  --accent-warm-rgb: 168, 137, 92;
+  --accent-warm: #ad7f3f;
+  --accent-warm-rgb: 173, 127, 63;
   --glass: rgba(255, 255, 255, 0.78);
   --glass-strong: rgba(255, 255, 255, 0.94);
-  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-border: rgba(23, 24, 28, 0.09);
   --glass-highlight: rgba(255, 255, 255, 0.9);
   --aurora-a: rgba(14, 116, 144, 0.08);
-  --aurora-b: rgba(100, 130, 170, 0.07);
-  --aurora-c: rgba(168, 137, 92, 0.06);
-  --line: rgba(15, 23, 42, 0.1);
+  --aurora-b: rgba(110, 118, 130, 0.06);
+  --aurora-c: rgba(173, 127, 63, 0.06);
+  --line: rgba(23, 24, 28, 0.1);
   --danger: #dc3d63;
   --nav-bg: rgba(255, 255, 255, 0.82);
   --nav-bg-scrolled: rgba(255, 255, 255, 0.94);
-  --nav-border: rgba(15, 23, 42, 0.08);
-  --nav-border-scrolled: rgba(15, 23, 42, 0.12);
+  --nav-border: rgba(23, 24, 28, 0.08);
+  --nav-border-scrolled: rgba(23, 24, 28, 0.12);
   --panel-bg: rgba(255, 255, 255, 0.84);
-  --overlay-bg: rgba(232, 238, 246, 0.92);
+  --overlay-bg: rgba(242, 244, 247, 0.92);
   --selection-bg: rgba(14, 116, 144, 0.2);
   --selection-fg: #ffffff;
-  --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
-  --shadow-panel: 0 14px 36px rgba(15, 23, 42, 0.1);
+  --shadow-soft: 0 10px 28px rgba(23, 24, 28, 0.08);
+  --shadow-panel: 0 14px 36px rgba(23, 24, 28, 0.1);
   --cta-glow: 0 14px 32px rgba(14, 116, 144, 0.22);
 }
 
@@ -126,9 +128,14 @@ body {
   color: var(--selection-fg);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Layered so Tailwind text-color utilities (e.g. text-on-accent) on
+   anchors can still override this reset — unlayered rules would
+   otherwise always win over layered utilities regardless of specificity. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 .atmosphere {
@@ -295,9 +302,9 @@ html.light .glass-strong {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(126, 224, 255, 0.06) 45%,
-    rgba(126, 224, 255, 0.14) 50%,
-    rgba(126, 224, 255, 0.06) 55%,
+    rgb(var(--accent-rgb) / 0.06) 45%,
+    rgb(var(--accent-rgb) / 0.14) 50%,
+    rgb(var(--accent-rgb) / 0.06) 55%,
     transparent 100%
   );
   background-size: 220% 100%;
@@ -332,9 +339,9 @@ html.light .glass-strong {
 .timeline-beam {
   background: linear-gradient(
     180deg,
-    rgba(126, 224, 255, 0.65) 0%,
-    rgba(126, 224, 255, 0.2) 40%,
-    rgba(232, 238, 247, 0.08) 100%
+    rgb(var(--accent-rgb) / 0.65) 0%,
+    rgb(var(--accent-rgb) / 0.2) 40%,
+    color-mix(in srgb, var(--fg) 8%, transparent) 100%
   );
   background-size: 100% 200%;
   animation: timeline-beam 5.5s ease-in-out infinite;
@@ -364,8 +371,8 @@ html.light .glass-strong {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(196, 165, 116, 0.7),
-    rgba(126, 224, 255, 0.35),
+    rgb(var(--accent-warm-rgb) / 0.7),
+    rgb(var(--accent-rgb) / 0.35),
     transparent
   );
 }
@@ -377,7 +384,7 @@ html.light .glass-strong {
   background: linear-gradient(
     110deg,
     transparent 30%,
-    rgba(196, 165, 116, 0.07) 48%,
+    rgb(var(--accent-warm-rgb) / 0.07) 48%,
     transparent 62%
   );
   background-size: 220% 100%;
@@ -413,7 +420,7 @@ html.light .glass-strong {
   height: min(18rem, 40vw);
   left: -8%;
   bottom: -10%;
-  background: rgba(126, 224, 255, 0.22);
+  background: rgb(var(--accent-rgb) / 0.22);
 }
 
 .soft-aurora-blobs span:nth-child(2) {
@@ -421,7 +428,7 @@ html.light .glass-strong {
   height: min(16rem, 35vw);
   right: -6%;
   top: 10%;
-  background: rgba(196, 165, 116, 0.14);
+  background: rgb(var(--accent-warm-rgb) / 0.14);
   animation-delay: -5s;
 }
 
@@ -445,10 +452,9 @@ html.light .glass-strong {
   }
 }
 
-/* Hero sci-fi HUD */
+/* Hero orbit mark */
 .hud-spin-slow,
-.hud-spin-rev,
-.hud-scan {
+.hud-spin-rev {
   transform-box: view-box;
   transform-origin: center;
 }
@@ -459,10 +465,6 @@ html.light .glass-strong {
 
 .hud-spin-rev {
   animation: hud-spin 36s linear infinite reverse;
-}
-
-.hud-scan {
-  animation: hud-spin 10s linear infinite;
 }
 
 .hud-pulse {
@@ -488,7 +490,6 @@ html.light .glass-strong {
 @media (prefers-reduced-motion: reduce) {
   .hud-spin-slow,
   .hud-spin-rev,
-  .hud-scan,
   .hud-pulse {
     animation: none;
   }
@@ -685,10 +686,10 @@ html.has-custom-cursor * {
   width: 100%;
   height: 100%;
   border-radius: 9999px;
-  background: #7ee0ff;
+  background: var(--accent);
   box-shadow:
-    0 0 10px rgba(126, 224, 255, 0.85),
-    0 0 28px rgba(126, 224, 255, 0.35);
+    0 0 10px rgb(var(--accent-rgb) / 0.85),
+    0 0 28px rgb(var(--accent-rgb) / 0.35);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -723,7 +724,7 @@ html.has-custom-cursor * {
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: rgba(126, 224, 255, 0.9);
+  border-color: rgb(var(--accent-rgb) / 0.9);
   border-style: solid;
   transition: width 0.3s ease, height 0.3s ease, border-color 0.2s ease;
 }
@@ -731,7 +732,7 @@ html.has-custom-cursor * {
 .custom-cursor-anchor.is-hover .custom-cursor-corner {
   width: 12px;
   height: 12px;
-  border-color: #7ee0ff;
+  border-color: var(--accent);
 }
 
 .custom-cursor-corner.tl {
@@ -793,7 +794,7 @@ html.has-custom-cursor * {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(126, 224, 255, 0.35);
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
   animation: sound-ring-pulse 2.4s ease-out infinite;
 }
 

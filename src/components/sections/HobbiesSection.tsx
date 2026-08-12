@@ -18,8 +18,7 @@ export function HobbiesSection({ chess }: { chess: ChessPulseData }) {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="section-label">Hobbies</p>
-              <h2 className="display mt-3 max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
+              <h2 className="display max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
                 Chess & photography.
               </h2>
             </div>

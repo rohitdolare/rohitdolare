@@ -16,6 +16,7 @@ export type Experience = {
   id: string;
   title: string;
   company: string;
+  companyTagline?: string;
   type: string;
   start: string;
   end: string;

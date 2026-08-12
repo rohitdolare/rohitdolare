@@ -7,8 +7,7 @@ export function AwardsSection() {
       <div className="award-shimmer opacity-80" aria-hidden />
       <div className="section-shell relative z-10">
         <Reveal>
-          <p className="section-label">{awardsIntro.headline}</p>
-          <h2 className="display mt-3 max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
+          <h2 className="display max-w-2xl text-[1.75rem] font-semibold leading-tight text-fg sm:text-3xl md:text-4xl">
             Recognition & credentials.
           </h2>
           <p className="mt-4 max-w-xl text-sm text-fg-muted sm:text-base">

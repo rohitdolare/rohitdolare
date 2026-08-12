@@ -12,7 +12,7 @@ export const awards: Award[] = [
     org: "SunOrbit",
     date: "Sep 2025",
     description:
-      "Recognized for excellent contribution to Gate Management functionality — collaborative spirit, unrelenting dedication, and expert thinking.",
+      "Recognized for excellent contribution to Gate Management functionality: collaborative spirit, unrelenting dedication, and expert thinking.",
     kind: "award",
     image: "/awards/spoton-award.png",
   },
@@ -30,9 +30,9 @@ export const awards: Award[] = [
     id: "aicte-java",
     title: "Application Development (Java EE) Virtual Internship",
     org: "AICTE · EduSkills · Red Hat Academy",
-    date: "Mar–May 2022",
+    date: "Mar-May 2022",
     description:
-      "10-week virtual internship in Java EE application development, completed through AICTE–NEAT / EduSkills with Red Hat Academy support.",
+      "10-week virtual internship in Java EE application development, completed through AICTE-NEAT / EduSkills with Red Hat Academy support.",
     kind: "certification",
     image: "/awards/aicte-java-ee.png",
   },

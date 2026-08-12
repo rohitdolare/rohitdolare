@@ -14,7 +14,7 @@ export const projects: Project[] = [
     id: "sailaundry-plus-app",
     title: "SaiLaundry Plus",
     summary:
-      "React Native mobile app for laundry service workflows — orders, status, and customer-facing flows.",
+      "React Native mobile app for laundry service workflows: orders, status, and customer-facing flows.",
     stack: ["React Native", "TypeScript", "Android", "iOS"],
     status: "shipped",
     href: "https://github.com/rohitdolare/sailaundry-plus-app",

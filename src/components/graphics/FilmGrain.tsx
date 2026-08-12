@@ -18,9 +18,9 @@ export function FilmGrain({ className }: { className?: string }) {
         viewBox="0 0 200 200"
         fill="none"
       >
-        <circle cx="100" cy="100" r="78" stroke="#7ee0ff" strokeWidth="0.8" />
-        <circle cx="100" cy="100" r="52" stroke="#c4a574" strokeWidth="0.6" strokeOpacity="0.8" />
-        <circle cx="100" cy="100" r="22" stroke="#7ee0ff" strokeWidth="0.5" strokeOpacity="0.5" />
+        <circle cx="100" cy="100" r="78" stroke="var(--accent)" strokeWidth="0.8" />
+        <circle cx="100" cy="100" r="52" stroke="var(--accent-warm)" strokeWidth="0.6" strokeOpacity="0.8" />
+        <circle cx="100" cy="100" r="22" stroke="var(--accent)" strokeWidth="0.5" strokeOpacity="0.5" />
       </svg>
     </div>
   );

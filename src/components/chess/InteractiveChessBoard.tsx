@@ -42,11 +42,11 @@ function materialScore(chess: Chess) {
 
 function statusLabel(chess: Chess) {
   if (chess.isCheckmate()) {
-    return chess.turn() === "w" ? "Checkmate — Black wins" : "Checkmate — White wins";
+    return chess.turn() === "w" ? "Checkmate. Black wins" : "Checkmate. White wins";
   }
-  if (chess.isStalemate()) return "Stalemate — draw";
-  if (chess.isThreefoldRepetition()) return "Draw — threefold repetition";
-  if (chess.isInsufficientMaterial()) return "Draw — insufficient material";
+  if (chess.isStalemate()) return "Stalemate. Draw";
+  if (chess.isThreefoldRepetition()) return "Draw by threefold repetition";
+  if (chess.isInsufficientMaterial()) return "Draw by insufficient material";
   if (chess.isDraw()) return "Draw";
   if (chess.isCheck()) {
     return chess.turn() === "w" ? "White in check" : "Black in check";
@@ -187,7 +187,7 @@ export function InteractiveChessBoard() {
             Eval:{" "}
             <span className="text-fg">{position.evalLabel}</span>
             <span className="mx-1.5 text-fg-muted/50">·</span>
-            Material {position.material.white}–{position.material.black}
+            Material {position.material.white}-{position.material.black}
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
@@ -259,7 +259,7 @@ export function InteractiveChessBoard() {
       </div>
 
       <p className="mt-3 text-xs text-fg-muted">
-        Standard chess — castling, en passant, checks, and mate. Pawns
+        Standard chess: castling, en passant, checks, and mate. Pawns
         auto-promote to queen.
       </p>
     </div>

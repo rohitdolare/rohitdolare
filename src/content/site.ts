@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 export const siteConfig = {
   name: "Rohit Dolare",
   shortName: "Rohit",
-  title: "Rohit Dolare — Full-Stack Product Engineer",
+  title: "Rohit Dolare, Full-Stack Product Engineer",
   description:
     "Full-Stack Product Engineer in Pune specializing in React, React Native, and Node.js. Explore experience, projects, awards, and selected work.",
   url: "https://rohitdolare.dev",
