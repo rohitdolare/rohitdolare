@@ -27,6 +27,7 @@ export const profile = {
   phoneE164: "+919119547096",
   github: "https://github.com/rohitdolare",
   linkedin: "https://www.linkedin.com/in/rohit-dolare-961a4819b/",
+  resumeUrl: "/resume/Rohit-Dolare-Resume.pdf",
   chessUsername: "rohit_is_learning",
   chessUrl: "https://www.chess.com/member/rohit_is_learning",
   instagramUrl: "https://www.instagram.com/_r_vision/",

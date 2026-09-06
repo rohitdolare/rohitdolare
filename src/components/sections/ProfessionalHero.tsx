@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/content/profile";
 import { MagneticLink } from "@/components/motion/MagneticLink";
 import { HudField } from "@/components/graphics/HudField";
@@ -101,6 +101,14 @@ export function ProfessionalHero() {
           >
             Contact
           </MagneticLink>
+          <a
+            href={profile.resumeUrl}
+            download
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-glass-border px-5 py-2.5 text-sm text-fg transition hover:border-accent/40 hover:text-accent sm:w-auto sm:min-h-11"
+          >
+            Resume
+            <Download size={14} />
+          </a>
           <a
             href={profile.linkedin}
             target="_blank"
